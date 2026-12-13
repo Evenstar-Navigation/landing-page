@@ -22,11 +22,14 @@ To preview locally:
 
 ## Notes
 
-- Fonts are Montserrat + Nunito Sans, loaded from Google Fonts — the same pair the
-  previous Wix site used. To drop the third-party request, download the woff2 files
-  into `img/` (or a `fonts/` dir) and swap the `<link>` for an `@font-face` block.
-- Images came from the Wix site and were downscaled and re-encoded (8.1 MB → 1.2 MB).
-  Originals are still in the Wix media library until that account is closed.
+- Brand: Night palette with cool silver, Cinzel headings, Inter body (Google Fonts).
+  Source kit: "Evenstar brand for the team" (logo files, brand guide, website mockups).
+  Don't stretch, recolour or redraw the star; the header/footer use the supplied
+  outline lockup (`img/lockup.webp`), so the wordmark is never retyped.
+- `img/star*.webp`, `lockup.webp`, `favicon.png`, `apple-touch-icon.png` and `og.jpg`
+  are resized from the kit's PNGs. `terrain.svg` is a generated stand-in for the
+  kit's terrain-line pattern (the pattern file wasn't in the kit); swap in the
+  official SVG when we have it.
 - `about.html` is reachable at `/about`, matching the old Wix URL, so existing links
   and search results keep working.
 

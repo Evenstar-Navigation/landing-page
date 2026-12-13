@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | EvenStar</title>
 <meta name="description" content="EvenStar is building a resilient navigation layer for the autonomous future. Over 40 years of combined experience in Israeli defence and deep-tech.">
+<meta name="theme-color" content="#0b0c10">
 <link rel="canonical" href="https://www.evenstarnav.com/about">
 <meta property="og:title" content="About EvenStar">
 <meta property="og:description" content="EvenStar is building a resilient navigation layer for the autonomous future.">
-<meta property="og:image" content="https://www.evenstarnav.com/img/hero.jpg">
+<meta property="og:image" content="https://www.evenstarnav.com/img/og.jpg">
 <meta property="og:url" content="https://www.evenstarnav.com/about">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,33 +24,30 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <a class="brand" href="/">
-    <img src="img/logo.png" alt="" width="38" height="38">
-    <span>EVENSTAR</span>
-  </a>
-  <nav aria-label="Main">
-    <a href="/">Home</a>
-    <a href="about.html" aria-current="page">About</a>
-  </nav>
+  <div class="wrap head-inner">
+    <a class="brand" href="/"><img src="img/lockup.webp" alt="EvenStar" width="229" height="56"></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a class="btn" href="#contact">Talk to us</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
 
   <section class="page-head">
     <div class="wrap">
-      <h1>EvenStar is building a resilient navigation layer for the autonomous future.</h1>
-    </div>
-  </section>
-
-  <section class="about-body">
-    <div class="wrap">
+      <p class="eyebrow">About EvenStar</p>
+      <h1>Building a resilient navigation layer for the autonomous future</h1>
       <p class="lead">The core team has worked together on complex defense and autonomous systems from concept to field deployment. With over 40 years of experience in leading Israeli deep-tech environments, we bring system-level vision and algorithmic depth across swarm operations, guidance-head design, target tracking, multi-payload fusion, and mission planning.</p>
     </div>
   </section>
 
-  <section class="team">
+  <section class="band deep">
     <div class="wrap">
-      <h2>The team</h2>
+      <p class="eyebrow">The team</p>
+      <h2>Who we are</h2>
       <div class="cards-3">
 
         <article class="person">
@@ -76,11 +75,12 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap contact-inner">
+  <section class="contact terrain" id="contact">
+    <div class="wrap">
+      <img src="img/star-sm.webp" alt="" width="180" height="138" loading="lazy">
       <h2>Talk to us</h2>
-      <p>Please reach out with any questions or to discuss partnership opportunities:</p>
-      <a class="mail" href="mailto:oren@evenstarnav.com">oren@evenstarnav.com</a>
+      <p>Questions, pilots or partnerships: we would like to hear from you.</p>
+      <a class="btn" href="mailto:oren@evenstarnav.com">oren@evenstarnav.com</a>
     </div>
   </section>
 
@@ -88,9 +88,8 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <img src="img/logo.png" alt="" width="46" height="46">
-    <p>EvenStar Navigation</p>
-    <p class="fine">&copy; 2026 EvenStar Navigation. All rights reserved.</p>
+    <img src="img/lockup.webp" alt="EvenStar" width="213" height="52" loading="lazy">
+    <p>&copy; 2026 EvenStar Navigation. All rights reserved.</p>
   </div>
 </footer>
 
