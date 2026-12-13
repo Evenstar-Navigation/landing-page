@@ -1,10 +1,9 @@
 # evenstarnav.com
 
-Static landing page for EvenStar Navigation. No build step, no dependencies.
+Static landing page for Evenstar Navigation. No build step, no dependencies.
 
     index.html    home
-    about.html    about + team  (served at /about -- GitHub Pages resolves
-                  extensionless URLs to .html natively, no config needed)
+    about.html    redirect stub: /about -> /#team (About was merged into home)
     style.css     all styles
     img/          images
     _headers      security + cache headers -- INERT on GitHub Pages (this is a
@@ -30,7 +29,7 @@ To preview locally:
   are resized from the kit's PNGs. `terrain.svg` is a generated stand-in for the
   kit's terrain-line pattern (the pattern file wasn't in the kit); swap in the
   official SVG when we have it.
-- `about.html` is reachable at `/about`, matching the old Wix URL, so existing links
-  and search results keep working.
+- The team lives on the home page (`#team`). `about.html` only redirects there, so the
+  old `/about` URL from the Wix era keeps working; don't delete it.
 
 See `DEPLOY.md` for the cutover from Wix.

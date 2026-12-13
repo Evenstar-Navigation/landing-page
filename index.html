@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | EvenStar</title>
-<meta name="description" content="EvenStar builds resilient navigation systems that work when GNSS fails. Real-time positioning and Physical AI algorithms for GPS-jammed and contested environments.">
+<title>Evenstar Navigation | TPS</title>
+<meta name="description" content="Evenstar builds TPS: navigation for drones and ground vehicles that keeps working when GNSS is jammed, spoofed or unavailable.">
 <meta name="theme-color" content="#0b0c10">
 <link rel="canonical" href="https://www.evenstarnav.com/">
-<meta property="og:title" content="EvenStar — Resilient Navigation Systems">
+<meta property="og:title" content="Evenstar Navigation">
 <meta property="og:description" content="When GNSS fails and the darkness troubles you, TPS will show you the way.">
 <meta property="og:image" content="https://www.evenstarnav.com/img/og.jpg">
 <meta property="og:url" content="https://www.evenstarnav.com/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -25,11 +27,11 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="/"><img src="img/lockup.webp" alt="EvenStar" width="229" height="56"></a>
+    <a class="brand" href="/"><img src="img/lockup.webp" alt="Evenstar" width="229" height="56"></a>
     <nav aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a class="btn" href="#contact">Talk to us</a>
+      <a href="#how">How it works</a>
+      <a href="#team">Team</a>
+      <a class="nav-contact" href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -39,12 +41,12 @@
   <section class="hero terrain">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Resilient navigation · TPS</p>
-        <h1>The future of resilient navigation systems</h1>
-        <p class="sub">When GNSS fails and the darkness troubles you, TPS will show you the way.</p>
+        <p class="eyebrow">GNSS-denied navigation &middot; Air and land</p>
+        <h1><span class="l">Navigation that holds</span> <span class="l">where GNSS doesn&rsquo;t.</span></h1>
+        <p class="sub"><strong>One navigation layer for drones and ground vehicles.</strong> When GNSS is jammed or spoofed, TPS keeps them on course and recovers a true global&nbsp;position.</p>
         <div class="actions">
-          <a class="btn" href="#contact">Talk to us</a>
-          <a class="btn ghost" href="#build">How TPS works</a>
+          <a class="btn" href="mailto:oren@evenstarnav.com?subject=Briefing%20request">Request a briefing</a>
+          <a class="btn ghost" href="#how">How it works</a>
         </div>
       </div>
       <figure class="hero-star">
@@ -53,68 +55,106 @@
     </div>
   </section>
 
-  <section class="band" id="vision">
-    <div class="wrap vision-grid">
-      <div>
-        <p class="eyebrow">Our vision</p>
-        <h2>Navigation that holds where GNSS doesn’t</h2>
-      </div>
-      <p class="lead">We are building navigation that stays accurate in places where satellite signals are jammed or denied, and that costs far less than the systems used in those environments today.</p>
+  <section class="band deep" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="lines"><span class="l">GNSS is the first&nbsp;thing an&nbsp;adversary takes&nbsp;away.</span> <span class="l">TPS is what keeps&nbsp;you on&nbsp;course.</span></h2>
+      <ol class="steps reveal">
+        <li class="step drift">
+          <span class="track" aria-hidden="true"></span>
+          <p class="num">Step 01 · GNSS denied</p>
+          <h3>The signal is gone</h3>
+          <p>Jamming or spoofing takes satellite positioning away, and conventional fallbacks start to drift.</p>
+        </li>
+        <li class="step">
+          <span class="track" aria-hidden="true"></span>
+          <p class="num">Step 02 · TPS takes over</p>
+          <h3>Navigation continues</h3>
+          <p>TPS keeps the platform navigating from its own onboard sensors, with no external signal required.</p>
+        </li>
+        <li class="step fix">
+          <span class="track" aria-hidden="true"></span>
+          <p class="num">Step 03 · Absolute fix</p>
+          <h3>Position recovered</h3>
+          <p>TPS re-acquires a true global position, so drift never turns into a failed mission.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="band" id="build">
+  <section class="band" id="why">
     <div class="wrap">
-      <p class="eyebrow">Products and services</p>
-      <h2>What we build</h2>
-      <div class="cards-3">
-
-        <article class="card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-7 4 5 3-3 6 5z"/><path d="M3 21h18"/></svg>
-          <h3>Resilient navigation system</h3>
-          <p>Navigation that works without satellites or any other outside infrastructure.</p>
+      <p class="eyebrow">Why Evenstar</p>
+      <h2>Built for the contested environment</h2>
+      <div class="specs reveal">
+        <article class="spec">
+          <p class="val">0</p>
+          <h3>External signals required</h3>
+          <p>No satellites, cell towers or ground stations, so jamming and spoofing have nothing to attack. Nothing to deploy, nothing to defend.</p>
         </article>
-
-        <article class="card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-          <h3>Real-time positioning</h3>
-          <p>When position is lost, TPS finds it again, fast.</p>
+        <article class="spec">
+          <p class="val">Absolute</p>
+          <h3>Global position, not a drift estimate</h3>
+          <p>TPS recovers true location, where perception&#8209;only methods can only estimate how far they have drifted.</p>
         </article>
-
-        <article class="card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-          <h3>Physical AI algorithms</h3>
-          <p>Algorithms that keep navigation running through jamming and spoofing.</p>
+        <article class="spec">
+          <p class="val">Low-cost</p>
+          <h3>Off-the-shelf sensors</h3>
+          <p>Commercial off-the-shelf sensors, with algorithms doing the work of expensive navigation hardware.</p>
         </article>
-
       </div>
     </div>
   </section>
 
-  <section class="band deep" id="why">
+  <section class="band deep" id="platforms">
     <div class="wrap">
-      <p class="eyebrow">Why we win</p>
-      <h2>Built for denied environments</h2>
-      <div class="cards-4">
-        <article class="win">
-          <p class="num">01</p>
-          <h3>No infrastructure</h3>
-          <p>No satellites, cell towers or ground stations needed.</p>
+      <p class="eyebrow">Platforms</p>
+      <h2>One navigation layer, air and land</h2>
+      <!-- Icons: Tabler Icons (tabler.io/icons), MIT licence. -->
+      <div class="domains reveal">
+        <article class="domain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10h4v4h-4l0 -4"/><path d="M10 10l-3.5 -3.5"/><path d="M9.96 6a3.5 3.5 0 1 0 -3.96 3.96"/><path d="M14 10l3.5 -3.5"/><path d="M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96"/><path d="M14 14l3.5 3.5"/><path d="M14.04 18a3.5 3.5 0 1 0 3.96 -3.96"/><path d="M10 14l-3.5 3.5"/><path d="M6 14.04a3.5 3.5 0 1 0 3.96 3.96"/></svg>
+          <p class="num">Air</p>
+          <h3>Unmanned aircraft</h3>
+          <p>Keeps drones on course and on mission when satellite navigation is jammed or spoofed in flight.</p>
         </article>
-        <article class="win">
-          <p class="num">02</p>
-          <h3>Resilient to jamming</h3>
-          <p>Unaffected by GPS jamming and spoofing.</p>
+        <article class="domain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M5 9l2 -4h7.438a2 2 0 0 1 1.94 1.515l.622 2.485h3a2 2 0 0 1 2 2v3"/><path d="M10 9v-4"/><path d="M2 7v4"/><path d="M22.001 14.001a4.992 4.992 0 0 0 -4.001 -2.001a4.992 4.992 0 0 0 -4 2h-3a4.998 4.998 0 0 0 -8.003 .003"/><path d="M5 12v-3h13"/></svg>
+          <p class="num">Land</p>
+          <h3>Ground vehicles</h3>
+          <p>Gives ground platforms a trusted absolute position across terrain where GNSS cannot be relied on.</p>
         </article>
-        <article class="win">
-          <p class="num">03</p>
-          <h3>Cost effective</h3>
-          <p>Off-the-shelf sensors and Physical AI in place of expensive hardware.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="team">
+    <div class="wrap">
+      <div class="team-head">
+        <div>
+          <p class="eyebrow">The team</p>
+          <h2>60+ years of Israeli defense and deep-tech</h2>
+        </div>
+        <p class="lead">We have worked together on complex defense and autonomous systems from concept to field deployment, with system&#8209;level vision and algorithmic depth across swarm operations, guidance-head design, target tracking, multi-payload fusion and mission planning.</p>
+      </div>
+      <div class="cards-3 reveal">
+        <article class="person">
+          <div class="person-photo"><img src="img/oren-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
+          <h3>Oren Harel</h3>
+          <p class="role">Chief Executive Officer</p>
+          <p>Over 20 years leading complex R&amp;D programs in defense and deep-tech, with expertise in autonomous systems, navigation and mission-critical system design.</p>
         </article>
-        <article class="win">
-          <p class="num">04</p>
-          <h3>Global position</h3>
-          <p>Recovers absolute position, which perception-only methods cannot.</p>
+        <article class="person">
+          <div class="person-photo"><img src="img/ofer-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
+          <h3>Ofer Mizrachi</h3>
+          <p class="role">Chief Technology Officer</p>
+          <p>Aerospace and algorithms expert with more than 20 years in flight control, guidance and navigation. He led flight control development for large UAV platforms.</p>
+        </article>
+        <article class="person">
+          <div class="person-photo"><img src="img/yakov-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
+          <h3>Yakov Rovniagin</h3>
+          <p class="role">Chief Architect</p>
+          <p>Over 20 years in algorithms and system architecture for defense and autonomous systems, including senior roles at Elbit Systems on air vehicles and on sensor fusion.</p>
         </article>
       </div>
     </div>
@@ -122,10 +162,11 @@
 
   <section class="contact terrain" id="contact">
     <div class="wrap">
-      <img src="img/star-sm.webp" alt="" width="180" height="138" loading="lazy">
-      <h2>Talk to us</h2>
-      <p>Questions, pilots or partnerships: we would like to hear from you.</p>
-      <a class="btn" href="mailto:oren@evenstarnav.com">oren@evenstarnav.com</a>
+      <p class="lede">When GNSS fails and the darkness troubles&nbsp;you,</p>
+      <h2>TPS will show you the&nbsp;way.</h2>
+      <p>Briefings, pilots, integration or partnerships: we would like to hear from you.</p>
+      <a class="btn" href="mailto:oren@evenstarnav.com?subject=Briefing%20request">Request a briefing</a>
+      <p class="mail">or write to <a href="mailto:oren@evenstarnav.com">oren@evenstarnav.com</a></p>
     </div>
   </section>
 
@@ -133,10 +174,30 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <img src="img/lockup.webp" alt="EvenStar" width="213" height="52" loading="lazy">
-    <p>&copy; 2026 EvenStar Navigation. All rights reserved.</p>
+    <img src="img/lockup.webp" alt="Evenstar" width="213" height="52" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.linkedin.com/company/evenstar-navigation-inc/">LinkedIn</a>
+      <a href="mailto:oren@evenstarnav.com">Contact</a>
+    </nav>
+    <p>&copy; 2026 Evenstar Navigation. All rights reserved.</p>
   </div>
 </footer>
+
+<script>
+  // Reveal sections as they scroll into view; content stays visible without JS.
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.2 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 
 </body>
 </html>

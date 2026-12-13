@@ -1,11 +1,10 @@
-/* EvenStar Navigation — evenstarnav.com
+/* Evenstar Navigation — evenstarnav.com
    Brand: Night palette with cool silver, Cinzel headings over Inter body.
    See the team brand kit ("Evenstar brand for the team / 4 Brand guide"). */
 
 :root {
   --night:     #0b0c10;
   --deep:      #121620;
-  --steel:     #465678;
   --mist:      #9fb2d3;
   --starlight: #eef3fb;
   --line:      rgba(159,178,211,.16);
@@ -15,7 +14,7 @@
 
   --wrap: 1180px;
   --gap: clamp(1rem, 2vw, 1.5rem);
-  --band: clamp(4rem, 9vw, 7rem);
+  --band: clamp(3rem, 6vw, 4.75rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,7 +42,10 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-p { margin: 0 0 1rem; }
+/* Cinzel is a display face: h1/h2 only. Its thin strokes break down at card sizes. */
+h3 { font-family: var(--body); font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+
+p { margin: 0 0 1rem; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
 a { color: var(--starlight); }
@@ -82,7 +84,9 @@ a { color: var(--starlight); }
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: .8rem 1.5rem;
   border: 1px solid var(--starlight);
   border-radius: 2px;
@@ -93,9 +97,10 @@ a { color: var(--starlight); }
   text-decoration: none;
   transition: background .15s, color .15s;
 }
-.btn:hover { background: transparent; color: var(--starlight); }
-.btn.ghost { background: transparent; color: var(--starlight); border-color: rgba(159,178,211,.4); }
-.btn.ghost:hover { border-color: var(--mist); }
+/* Solid fill, so terrain lines never show through the button, hover included. */
+.btn:hover { background: var(--night); color: var(--starlight); }
+.btn.ghost { background: var(--night); color: var(--starlight); border-color: rgba(159,178,211,.4); }
+.btn.ghost:hover { background: var(--night); border-color: var(--mist); }
 
 /* ---------- header ---------- */
 
@@ -103,7 +108,7 @@ a { color: var(--starlight); }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11,12,16,.94);
+  background: var(--night);
   border-bottom: 1px solid var(--line);
 }
 
@@ -126,14 +131,14 @@ a { color: var(--starlight); }
   gap: clamp(1rem, 2.5vw, 1.6rem);
 }
 
-.site-head nav a:not(.btn) {
+.site-head nav a {
   color: var(--mist);
   text-decoration: none;
   font-size: .95rem;
+  padding-block: .7rem;
 }
-.site-head nav a:not(.btn):hover,
+.site-head nav a:hover,
 .site-head nav a[aria-current="page"] { color: var(--starlight); }
-.site-head nav .btn { padding: .6rem 1.2rem; }
 
 /* ---------- terrain lines ---------- */
 
@@ -149,32 +154,37 @@ a { color: var(--starlight); }
   inset: auto 0 0 0;
   height: 42%;
   background: url("img/terrain.svg") center bottom / 100% 100% no-repeat;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
 }
 
 /* ---------- hero ---------- */
 
-.hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 12vw, 9rem); }
+.hero { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem); }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  grid-template-columns: 1.35fr .65fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, .6rem + 3.4vw, 3.25rem);
+  line-height: 1.12;
 }
+/* Headlines break at phrase boundaries: each phrase is its own line, and a
+   phrase that is too long for the line wraps inside itself, balanced. */
+h1 .l, h2 .l { display: block; }
 
 .hero .sub {
-  margin: 1.6rem 0 2rem;
-  max-width: 34rem;
+  margin: 1.4rem 0 2.2rem;
+  max-width: 36rem;
   font-size: clamp(1.02rem, .96rem + .4vw, 1.2rem);
   color: var(--mist);
 }
+
+.hero .sub strong { color: var(--starlight); font-weight: 500; }
 
 .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -186,7 +196,7 @@ a { color: var(--starlight); }
   content: "";
   position: absolute;
   inset: -12%;
-  background: radial-gradient(closest-side, rgba(159,178,211,.16), transparent);
+  background: radial-gradient(closest-side, #23272f, var(--night) 62%, rgba(11,12,16,0));
   z-index: -1;
 }
 
@@ -194,22 +204,10 @@ a { color: var(--starlight); }
 
 .band { padding-block: var(--band); }
 .band.deep { background: var(--deep); }
-.band + .band:not(.deep) { padding-top: 0; }
+.band:not(.deep) + .band:not(.deep) { padding-top: 0; }
 
-.band h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); }
+.band h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); }
 
-.vision-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-}
-.vision-grid .lead {
-  margin-top: 1.9rem;
-  font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem);
-  line-height: 1.7;
-  color: var(--mist);
-}
 
 .cards-3 {
   display: grid;
@@ -218,50 +216,18 @@ a { color: var(--starlight); }
   margin-top: clamp(2rem, 4vw, 2.6rem);
 }
 
-.card {
-  background: var(--deep);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 1.8rem 1.7rem 2rem;
-}
-.card svg { width: 24px; height: 24px; color: var(--mist); margin-bottom: 1.1rem; }
-.card h3 { font-size: 1.2rem; margin-bottom: .8rem; }
-.card p { color: var(--mist); font-size: .95rem; }
 
-.cards-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
-  margin-top: clamp(2rem, 4vw, 2.6rem);
-}
-.win { border-top: 1px solid var(--line); padding-top: 1.1rem; }
-.win .num { font-size: .75rem; letter-spacing: .14em; color: var(--mist); margin-bottom: .5rem; }
-.win h3 { font-size: 1.15rem; margin-bottom: .6rem; }
-.win p { color: var(--mist); font-size: .95rem; }
 
-/* ---------- about page ---------- */
+/* ---------- team ---------- */
 
-.page-head { padding-block: calc(var(--band) * .8) calc(var(--band) * .5); }
-.page-head h1 {
-  max-width: 24ch;
-  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem);
-}
-.page-head .lead {
-  margin-top: 2rem;
-  max-width: 68ch;
-  font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem);
-  line-height: 1.7;
-  color: var(--mist);
-}
-
-.person-photo { border-bottom: 1px solid var(--mist); }
+.person-photo { border-bottom: 1px solid var(--mist); max-width: 240px; }
 .person img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   filter: grayscale(1) contrast(1.05);
 }
-.person h3 { font-size: 1.2rem; margin-top: 1.2rem; }
+.person h3 { font-size: 1.1rem; margin-top: 1.2rem; }
 .person .role {
   color: var(--mist);
   font-size: .75rem;
@@ -270,17 +236,31 @@ a { color: var(--starlight); }
   text-transform: uppercase;
   margin: .4rem 0 .9rem;
 }
+/* .95rem keeps the three bios the same number of lines (owner request). */
 .person p:not(.role) { color: var(--mist); font-size: .95rem; }
 
 /* ---------- contact ---------- */
 
 .contact {
   text-align: center;
-  padding-block: var(--band) clamp(7rem, 14vw, 11rem);
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(5rem, 10vw, 8rem);
 }
-.contact img { width: 180px; margin: 0 auto 1.6rem; }
-.contact h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); }
-.contact p { margin: 1.1rem auto 1.8rem; max-width: 52ch; color: var(--mist); }
+/* The brand line is the page's signature: both halves in display type, the payoff big. */
+.contact .lede {
+  font-family: var(--head);
+  font-size: clamp(1.2rem, .9rem + 1.3vw, 2rem);
+  letter-spacing: .05em;
+  line-height: 1.3;
+  color: var(--mist);
+  margin: 0 auto 1rem;
+  text-wrap: balance;
+}
+.contact h2 { font-size: clamp(2.2rem, 1.2rem + 4vw, 4.4rem); line-height: 1.1; letter-spacing: .06em; }
+.contact p:not(.lede) { margin: clamp(2rem, 4vw, 3rem) auto 1.8rem; max-width: 52ch; color: var(--mist); text-wrap: balance; }
+
+.contact p.mail { margin: 1.2rem auto 0; font-size: .9rem; }
+.contact .mail a { color: var(--mist); }
+.contact .mail a:hover { color: var(--starlight); }
 
 /* ---------- footer ---------- */
 
@@ -298,25 +278,138 @@ a { color: var(--starlight); }
 .foot-inner img { height: 52px; width: auto; }
 .foot-inner p { color: var(--mist); font-size: .85rem; margin: 0; }
 
+/* ---------- how it works ---------- */
+
+
+
+.steps {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 2.6rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.step .track {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.3rem;
+}
+.step .track::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mist);
+  flex-shrink: 0;
+}
+.step .track::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px solid var(--mist);
+}
+.step.drift .track::after { border-top-style: dashed; opacity: .6; }
+.step.fix .track::before { background: var(--starlight); border-color: var(--starlight); }
+.step.fix .track::after { border-top-color: var(--starlight); }
+.step .num { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: .6rem; }
+.step h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.step p:not(.num) { color: var(--mist); }
+
+/* ---------- why: spec sheet ---------- */
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 2.6rem);
+}
+.spec { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.spec .val {
+  font-family: var(--head);
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: .04em;
+  margin-bottom: 1.1rem;
+}
+.spec h3 { font-size: 1.05rem; margin-bottom: .6rem; }
+.spec p:not(.val) { color: var(--mist); }
+
+/* ---------- team on the home page ---------- */
+
+.team-head .lead { color: var(--mist); margin: 1.2rem 0 0; max-width: 62ch; }
+
+/* ---------- footer links ---------- */
+
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.foot-links a { color: var(--mist); text-decoration: none; font-size: .9rem; display: inline-block; padding-block: .7rem; }
+.foot-links a:hover { color: var(--starlight); }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- motion and life ---------- */
+
+/* Terrain lines sway slowly; wider than the section so the edges never show. */
+.terrain::after { inset: auto -8% 0 -8%; animation: sway 28s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+
+/* The star floats. */
+.hero-star img { animation: float 9s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Sections rise in as they scroll into view (only when JS is running). */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* The how-it-works track draws itself, step by step. */
+.js .steps .track::after { transform: scaleX(0); transform-origin: left; transition: transform .8s ease; }
+.js .steps.in .track::after { transform: scaleX(1); }
+.js .steps.in .step:nth-child(2) .track::after { transition-delay: .8s; }
+.js .steps.in .step:nth-child(3) .track::after { transition-delay: 1.6s; }
+
+/* ---------- defense-grade details ---------- */
+
+/* Platforms. */
+.domains {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  margin-top: clamp(2rem, 4vw, 2.6rem);
+}
+.domain {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(159,178,211,.05), transparent 60%);
+  padding: clamp(1.8rem, 4vw, 2.6rem);
+}
+.domain svg { width: 48px; height: 48px; color: var(--mist); margin-bottom: 1.4rem; }
+.domain .num { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); margin-bottom: .5rem; }
+.domain h3 { font-size: 1.3rem; margin-bottom: .7rem; }
+.domain p:not(.num) { color: var(--mist); max-width: 42ch; }
+
+@media (max-width: 700px) {
+  .domains { grid-template-columns: 1fr; }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 960px) {
-  .cards-4 { grid-template-columns: repeat(2, 1fr); }
-  .hero-grid, .vision-grid { grid-template-columns: 1fr; }
-  .hero-star { order: -1; max-width: 360px; margin-inline: auto; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-star { order: -1; max-width: 150px; margin-inline: auto; }
+  .specs { grid-template-columns: 1fr; }
+  .hero.terrain::after { height: 22%; }
 }
 
 @media (max-width: 700px) {
   .cards-3 { grid-template-columns: 1fr; }
-  .site-head nav .btn { display: none; }
+  .person { display: grid; grid-template-columns: 104px 1fr; gap: 0 1.1rem; align-items: start; }
+  .person-photo { grid-row: span 3; }
+  .person h3 { margin-top: 0; }
+  .site-head nav a:not(.nav-contact) { display: none; }
   .brand img { height: 46px; }
   .foot-inner { justify-content: center; text-align: center; }
 }
 
-@media (max-width: 460px) {
-  .cards-4 { grid-template-columns: 1fr; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
