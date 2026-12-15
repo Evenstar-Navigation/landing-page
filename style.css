@@ -1,56 +1,57 @@
-/* EvenStar Navigation — evenstarnav.com
-   Palette and type match the previous Wix site: desert amber on near-black,
-   Montserrat headings over Nunito Sans body. */
+/* Evenstar Navigation — evenstarnav.com
+   Brand: Night palette with cool silver, Cinzel headings over Inter body.
+   See the team brand kit ("Evenstar brand for the team / 4 Brand guide"). */
 
 :root {
-  --ink:      #0b0d10;
-  --panel:    #14171c;
-  --panel-2:  #1b1f25;
-  --sand:     #c8963c;
-  --sand-lt:  #e3bb70;
-  --bone:     #ece7dc;
-  --muted:    #979da6;
-  --line:     rgba(236,231,220,.12);
+  --night:     #0b0c10;
+  --deep:      #121620;
+  --mist:      #9fb2d3;
+  --starlight: #eef3fb;
+  --line:      rgba(159,178,211,.16);
 
-  --head: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  --body: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --head: "Cinzel", Georgia, serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
 
   --wrap: 1180px;
-  --gap: clamp(1.25rem, 3vw, 2.25rem);
-  --band: clamp(4rem, 9vw, 7.5rem);
+  --gap: clamp(1rem, 2vw, 1.5rem);
+  --band: clamp(3rem, 6vw, 4.75rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--night);
+  color: var(--starlight);
   font-family: var(--body);
-  font-weight: 400;
   font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 img { max-width: 100%; height: auto; display: block; }
 
+[id] { scroll-margin-top: 6rem; }
+
 h1, h2, h3 {
   font-family: var(--head);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: .01em;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .05em;
   margin: 0;
   text-wrap: balance;
 }
 
-p { margin: 0 0 1rem; }
+/* Cinzel is a display face: h1/h2 only. Its thin strokes break down at card sizes. */
+h3 { font-family: var(--body); font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+
+p { margin: 0 0 1rem; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
-a { color: var(--sand-lt); }
+a { color: var(--starlight); }
 
 :focus-visible {
-  outline: 2px solid var(--sand-lt);
+  outline: 2px solid var(--mist);
   outline-offset: 3px;
 }
 
@@ -58,11 +59,11 @@ a { color: var(--sand-lt); }
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--sand);
-  color: #14100a;
+  background: var(--starlight);
+  color: var(--night);
   padding: .7rem 1.1rem;
   z-index: 100;
-  font-weight: 600;
+  font-weight: 500;
 }
 .skip:focus { left: 0; }
 
@@ -73,324 +74,342 @@ a { color: var(--sand-lt); }
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
+.eyebrow {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .8rem 1.5rem;
+  border: 1px solid var(--starlight);
+  border-radius: 2px;
+  background: var(--starlight);
+  color: var(--night);
+  font-weight: 500;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+/* Solid fill, so terrain lines never show through the button, hover included. */
+.btn:hover { background: var(--night); color: var(--starlight); }
+.btn.ghost { background: var(--night); color: var(--starlight); border-color: rgba(159,178,211,.4); }
+.btn.ghost:hover { background: var(--night); border-color: var(--mist); }
+
 /* ---------- header ---------- */
 
 .site-head {
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--night);
+  border-bottom: 1px solid var(--line);
+}
+
+.head-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: .7rem clamp(1rem, 4vw, 2rem);
-  background: rgba(11,13,16,.94);
-  border-bottom: 1px solid var(--line);
+  padding-block: .9rem;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  color: var(--bone);
-  text-decoration: none;
-  font-family: var(--head);
-  font-weight: 700;
-  letter-spacing: .17em;
-  font-size: .95rem;
-}
-
-/* logo.png is the star mark, white on transparent — no blend tricks needed */
-.brand img { width: 38px; height: auto; }
-.foot-inner img { width: 46px; height: auto; }
+/* Lockup is the supplied outline wordmark; never retype it. 56px keeps the
+   terrain visible inside the star (guide: 60px+ for the star alone). */
+.brand img { height: 56px; width: auto; }
 
 .site-head nav {
   display: flex;
-  gap: clamp(1rem, 3vw, 2.2rem);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.6rem);
 }
 
 .site-head nav a {
-  color: var(--bone);
+  color: var(--mist);
   text-decoration: none;
   font-size: .95rem;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
+  padding-block: .7rem;
 }
-.site-head nav a:hover { border-bottom-color: var(--sand); }
-.site-head nav a[aria-current="page"] {
-  color: var(--sand-lt);
-  border-bottom-color: var(--sand);
+.site-head nav a:hover,
+.site-head nav a[aria-current="page"] { color: var(--starlight); }
+
+/* ---------- terrain lines ---------- */
+
+/* Brand rule: run them along the bottom or one side, never across the star. */
+.terrain {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.terrain::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: url("img/terrain.svg") center bottom / 100% 100% no-repeat;
+  z-index: -2;
+  pointer-events: none;
 }
 
 /* ---------- hero ---------- */
 
-.hero {
-  position: relative;
-  min-height: min(82vh, 680px);
+.hero { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem); }
+
+.hero-grid {
   display: grid;
-  place-items: center;
-  padding: var(--band) 0;
-  background:
-    linear-gradient(180deg, rgba(11,13,16,.62) 0%, rgba(11,13,16,.38) 45%, rgba(11,13,16,.95) 100%),
-    url("img/hero.jpg") center/cover no-repeat;
-}
-
-.hero-inner {
-  max-width: 60rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2rem);
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(2.1rem, 1.2rem + 4.2vw, 4.4rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .015em;
-  line-height: 1.04;
-  text-shadow: 0 2px 28px rgba(0,0,0,.55);
-}
-
-.hero p {
-  margin: 1.6rem auto 0;
-  max-width: 44ch;
-  font-size: clamp(1.02rem, .96rem + .45vw, 1.3rem);
-  font-weight: 300;
-  color: #ded8cc;
-  text-shadow: 0 1px 14px rgba(0,0,0,.6);
-}
-
-/* ---------- section basics ---------- */
-
-.vision, .products, .why, .team, .about-body { padding-block: var(--band); }
-
-.vision h2, .products h2, .why h2, .team h2 {
-  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-.vision h2::after, .products h2::after, .why h2::after, .team h2::after {
-  content: "";
-  display: block;
-  width: 54px;
-  height: 3px;
-  margin-top: .9rem;
-  background: var(--sand);
-}
-
-.section-sub {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-/* ---------- vision ---------- */
-
-.vision {
-  position: relative;
-  background:
-    linear-gradient(180deg, var(--ink) 0%, rgba(11,13,16,.86) 100%),
-    url("img/vision-bg.jpg") center/cover no-repeat;
-}
-
-.vision-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
+  grid-template-columns: 1.35fr .65fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
-.vision .lead {
-  margin-top: 1.8rem;
-  font-size: clamp(1.1rem, 1rem + .6vw, 1.42rem);
-  font-weight: 300;
-  line-height: 1.5;
-  color: #f2ede3;
+.hero h1 {
+  font-size: clamp(2rem, .6rem + 3.4vw, 3.25rem);
+  line-height: 1.12;
+}
+/* Headlines break at phrase boundaries: each phrase is its own line, and a
+   phrase that is too long for the line wraps inside itself, balanced. */
+h1 .l, h2 .l { display: block; }
+
+.hero .sub {
+  margin: 1.4rem 0 2.2rem;
+  max-width: 36rem;
+  font-size: clamp(1.02rem, .96rem + .4vw, 1.2rem);
+  color: var(--mist);
 }
 
-.vision p:not(.lead) { color: var(--muted); }
+.hero .sub strong { color: var(--starlight); font-weight: 500; }
 
-.vision-fig { margin: 0; }
-.vision-fig img {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--sand);
+.hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.hero-star {
+  margin: 0;
+  position: relative;
+}
+.hero-star::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(closest-side, #23272f, var(--night) 62%, rgba(11,12,16,0));
+  z-index: -1;
 }
 
-/* ---------- products ---------- */
+/* ---------- sections ---------- */
 
-.products { background: var(--panel); }
+.band { padding-block: var(--band); }
+.band.deep { background: var(--deep); }
+.band:not(.deep) + .band:not(.deep) { padding-top: 0; }
+
+.band h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); }
+
 
 .cards-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gap);
-  margin-top: clamp(2rem, 4vw, 3.2rem);
+  margin-top: clamp(2rem, 4vw, 2.6rem);
 }
 
-.card {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-}
-.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.card-body { padding: 1.5rem 1.4rem 1.7rem; }
 
-.card h3 {
-  font-size: 1.12rem;
-  min-height: 2.5em;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--sand-lt);
-  margin-bottom: .8rem;
-}
-.card p { color: var(--muted); font-size: .98rem; }
 
-/* ---------- why we win ---------- */
+/* ---------- team ---------- */
 
-.cards-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--gap);
-  margin-top: clamp(2rem, 4vw, 3.2rem);
-}
-
-.win { border-top: 3px solid var(--sand); }
-.win img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  filter: saturate(.85);
-}
-.win-body { padding: 1.3rem .2rem 0; }
-.win h3 { font-size: 1.05rem; margin-bottom: .55rem; }
-.win p { color: var(--muted); font-size: .95rem; }
-
-/* ---------- about page ---------- */
-
-.page-head {
-  padding-block: calc(var(--band) * .85) calc(var(--band) * .5);
-  border-bottom: 1px solid var(--line);
-  background:
-    linear-gradient(180deg, rgba(11,13,16,.8), rgba(11,13,16,.97)),
-    url("img/vision-bg.jpg") center/cover no-repeat;
-}
-.page-head h1 {
-  max-width: 20ch;
-  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.16;
-}
-
-.about-body { padding-block: calc(var(--band) * .6); }
-.about-body .lead {
-  max-width: 68ch;
-  font-size: clamp(1.05rem, 1rem + .5vw, 1.28rem);
-  font-weight: 300;
-  line-height: 1.62;
-  color: #ddd7cb;
-}
-
-.team { background: var(--panel); }
-
-.person-photo { border-bottom: 3px solid var(--sand); }
+.person-photo { border-bottom: 1px solid var(--mist); max-width: 240px; }
 .person img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   filter: grayscale(1) contrast(1.05);
-  display: block;
 }
-.person h3 { font-size: 1.15rem; margin-top: 1.2rem; }
+.person h3 { font-size: 1.1rem; margin-top: 1.2rem; }
 .person .role {
-  color: var(--sand-lt);
-  font-size: .88rem;
-  letter-spacing: .05em;
-  margin: .3rem 0 .9rem;
+  color: var(--mist);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: .4rem 0 .9rem;
 }
-.person p:not(.role) { color: var(--muted); font-size: .95rem; }
+/* .95rem keeps the three bios the same number of lines (owner request). */
+.person p:not(.role) { color: var(--mist); font-size: .95rem; }
 
 /* ---------- contact ---------- */
 
 .contact {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
-  background:
-    linear-gradient(180deg, rgba(20,14,4,.84), rgba(20,14,4,.9)),
-    url("img/texture-gold.jpg") center/cover no-repeat;
-  border-top: 1px solid rgba(200,150,60,.35);
+  text-align: center;
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(5rem, 10vw, 8rem);
 }
-
-.contact-inner { text-align: center; }
-
-.contact h2 {
-  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem);
-  text-transform: uppercase;
-  letter-spacing: .07em;
-}
-.contact p {
-  margin: 1.1rem auto 1.8rem;
-  max-width: 52ch;
-  color: #e6ddc9;
-}
-
-.mail {
-  display: inline-block;
+/* The brand line is the page's signature: both halves in display type, the payoff big. */
+.contact .lede {
   font-family: var(--head);
-  font-weight: 600;
-  font-size: clamp(1.05rem, 1rem + .6vw, 1.5rem);
-  color: var(--ink);
-  background: var(--sand);
-  padding: .85rem 1.9rem;
-  text-decoration: none;
-  border: 1px solid var(--sand);
+  font-size: clamp(1.2rem, .9rem + 1.3vw, 2rem);
+  letter-spacing: .05em;
+  line-height: 1.3;
+  color: var(--mist);
+  margin: 0 auto 1rem;
+  text-wrap: balance;
 }
-.mail:hover { background: transparent; color: var(--sand-lt); }
+.contact h2 { font-size: clamp(2.2rem, 1.2rem + 4vw, 4.4rem); line-height: 1.1; letter-spacing: .06em; }
+.contact p:not(.lede) { margin: clamp(2rem, 4vw, 3rem) auto 1.8rem; max-width: 52ch; color: var(--mist); text-wrap: balance; }
+
+.contact p.mail { margin: 1.2rem auto 0; font-size: .9rem; }
+.contact .mail a { color: var(--mist); }
+.contact .mail a:hover { color: var(--starlight); }
 
 /* ---------- footer ---------- */
 
 .site-foot {
-  padding-block: 3rem;
+  padding-block: 2.2rem;
   border-top: 1px solid var(--line);
-  background: var(--ink);
 }
-.foot-inner { text-align: center; }
-.foot-inner img { margin: 0 auto .8rem; }
-.foot-inner p {
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.foot-inner img { height: 52px; width: auto; }
+.foot-inner p { color: var(--mist); font-size: .85rem; margin: 0; }
+
+/* ---------- how it works ---------- */
+
+
+
+.steps {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 2.6rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.step .track {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.3rem;
+}
+.step .track::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mist);
+  flex-shrink: 0;
+}
+.step .track::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px solid var(--mist);
+}
+.step.drift .track::after { border-top-style: dashed; opacity: .6; }
+.step.fix .track::before { background: var(--starlight); border-color: var(--starlight); }
+.step.fix .track::after { border-top-color: var(--starlight); }
+.step .num { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: .6rem; }
+.step h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.step p:not(.num) { color: var(--mist); }
+
+/* ---------- why: spec sheet ---------- */
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 2.6rem);
+}
+.spec { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.spec .val {
   font-family: var(--head);
-  letter-spacing: .18em;
-  font-size: .82rem;
-  color: var(--bone);
-  margin: 0;
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: .04em;
+  margin-bottom: 1.1rem;
 }
-.foot-inner .fine {
-  margin-top: .7rem;
-  font-family: var(--body);
-  letter-spacing: 0;
-  color: var(--muted);
-  font-size: .82rem;
+.spec h3 { font-size: 1.05rem; margin-bottom: .6rem; }
+.spec p:not(.val) { color: var(--mist); }
+
+/* ---------- team on the home page ---------- */
+
+.team-head .lead { color: var(--mist); margin: 1.2rem 0 0; max-width: 62ch; }
+
+/* ---------- footer links ---------- */
+
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.foot-links a { color: var(--mist); text-decoration: none; font-size: .9rem; display: inline-block; padding-block: .7rem; }
+.foot-links a:hover { color: var(--starlight); }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- motion and life ---------- */
+
+/* Terrain lines sway slowly; wider than the section so the edges never show. */
+.terrain::after { inset: auto -8% 0 -8%; animation: sway 28s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+
+/* The star floats. */
+.hero-star img { animation: float 9s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Sections rise in as they scroll into view (only when JS is running). */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* The how-it-works track draws itself, step by step. */
+.js .steps .track::after { transform: scaleX(0); transform-origin: left; transition: transform .8s ease; }
+.js .steps.in .track::after { transform: scaleX(1); }
+.js .steps.in .step:nth-child(2) .track::after { transition-delay: .8s; }
+.js .steps.in .step:nth-child(3) .track::after { transition-delay: 1.6s; }
+
+/* ---------- defense-grade details ---------- */
+
+/* Platforms. */
+.domains {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  margin-top: clamp(2rem, 4vw, 2.6rem);
+}
+.domain {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(159,178,211,.05), transparent 60%);
+  padding: clamp(1.8rem, 4vw, 2.6rem);
+}
+.domain svg { width: 48px; height: 48px; color: var(--mist); margin-bottom: 1.4rem; }
+.domain .num { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); margin-bottom: .5rem; }
+.domain h3 { font-size: 1.3rem; margin-bottom: .7rem; }
+.domain p:not(.num) { color: var(--mist); max-width: 42ch; }
+
+@media (max-width: 700px) {
+  .domains { grid-template-columns: 1fr; }
 }
 
 /* ---------- responsive ---------- */
 
 @media (max-width: 960px) {
-  .cards-4 { grid-template-columns: repeat(2, 1fr); }
-  .vision-grid { grid-template-columns: 1fr; }
-  .vision-fig { order: -1; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-star { order: -1; max-width: 150px; margin-inline: auto; }
+  .specs { grid-template-columns: 1fr; }
+  .hero.terrain::after { height: 22%; }
 }
 
 @media (max-width: 700px) {
   .cards-3 { grid-template-columns: 1fr; }
-  .site-head { justify-content: center; text-align: center; }
-  .hero { min-height: 70vh; }
-}
-
-@media (max-width: 460px) {
-  .cards-4 { grid-template-columns: 1fr; }
+  .person { display: grid; grid-template-columns: 104px 1fr; gap: 0 1.1rem; align-items: start; }
+  .person-photo { grid-row: span 3; }
+  .person h3 { margin-top: 0; }
+  .site-head nav a:not(.nav-contact) { display: none; }
+  .brand img { height: 46px; }
+  .foot-inner { justify-content: center; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
