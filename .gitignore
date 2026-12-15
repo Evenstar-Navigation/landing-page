@@ -1,2 +1,11 @@
 .DS_Store
 .playwright-mcp/
+
+# AI coding tools, skills and their output (local only, not part of the site)
+.agents/
+.claude/
+.codex/
+.impeccable/
+.superpowers/
+.taste-skill/
+skills-lock.json
