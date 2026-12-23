@@ -340,7 +340,8 @@ h1 .l, h2 .l { display: block; }
 
 /* ---------- footer links ---------- */
 
-.foot-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+.foot-links svg { display: block; }
 .foot-links a { color: var(--mist); text-decoration: none; font-size: .9rem; display: inline-block; padding-block: .7rem; }
 .foot-links a:hover { color: var(--starlight); }
 
