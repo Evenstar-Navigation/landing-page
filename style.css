@@ -5,6 +5,7 @@
 :root {
   --night:     #0b0c10;
   --deep:      #121620;
+  --glow:      #222730;
   --mist:      #9fb2d3;
   --starlight: #eef3fb;
   --line:      rgba(159,178,211,.16);
@@ -13,7 +14,8 @@
   --body: "Inter", "Helvetica Neue", Arial, sans-serif;
 
   --wrap: 1180px;
-  --gap: clamp(1rem, 2vw, 1.5rem);
+  /* One column gap everywhere, so every section shares the same three column edges. */
+  --gap: clamp(1.5rem, 3vw, 2.5rem);
   --band: clamp(3rem, 6vw, 4.75rem);
 }
 
@@ -75,7 +77,7 @@ a { color: var(--starlight); }
 }
 
 .eyebrow {
-  font-size: .75rem;
+  font-size: .8125rem;
   font-weight: 500;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -95,6 +97,7 @@ a { color: var(--starlight); }
   font-weight: 500;
   font-size: .95rem;
   text-decoration: none;
+  white-space: nowrap;
   transition: background .15s, color .15s;
 }
 /* Solid fill, so terrain lines never show through the button, hover included. */
@@ -196,7 +199,18 @@ h1 .l, h2 .l { display: block; }
   content: "";
   position: absolute;
   inset: -12%;
-  background: radial-gradient(closest-side, #23272f, var(--night) 62%, rgba(11,12,16,0));
+  /* Eased stops (smoothstep), so the glow has no visible edge. Opaque to 62%:
+     that keeps the terrain lines off the star. */
+  background: radial-gradient(closest-side,
+    var(--glow),
+    #1e232b 16%,
+    #171a20 31%,
+    #0f1015 46%,
+    var(--night) 62%,
+    rgba(11,12,16,.84) 72%,
+    rgba(11,12,16,.5) 81%,
+    rgba(11,12,16,.16) 90%,
+    rgba(11,12,16,0));
   z-index: -1;
 }
 
@@ -208,36 +222,35 @@ h1 .l, h2 .l { display: block; }
 
 .band h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); }
 
-
-.cards-3 {
+.people {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--gap);
   margin-top: clamp(2rem, 4vw, 2.6rem);
 }
 
-
-
 /* ---------- team ---------- */
 
-.person-photo { border-bottom: 1px solid var(--mist); max-width: 240px; }
+/* Multiplying over starlight pulls the neutral white backdrops onto the brand hue. */
+.person-photo { border-bottom: 1px solid var(--mist); max-width: 240px; background: var(--starlight); isolation: isolate; }
 .person img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
 }
 .person h3 { font-size: 1.1rem; margin-top: 1.2rem; }
 .person .role {
   color: var(--mist);
-  font-size: .75rem;
+  font-size: .8125rem;
   font-weight: 500;
-  letter-spacing: .14em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   margin: .4rem 0 .9rem;
 }
-/* .95rem keeps the three bios the same number of lines (owner request). */
-.person p:not(.role) { color: var(--mist); font-size: .95rem; }
+/* .9rem keeps the founders' bios the same number of lines four across (owner request). */
+.person p:not(.role) { color: var(--mist); font-size: .9rem; text-wrap: wrap; }
 
 /* ---------- contact ---------- */
 
@@ -248,7 +261,7 @@ h1 .l, h2 .l { display: block; }
 /* The brand line is the page's signature: both halves in display type, the payoff big. */
 .contact .lede {
   font-family: var(--head);
-  font-size: clamp(1.2rem, .9rem + 1.3vw, 2rem);
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem);
   letter-spacing: .05em;
   line-height: 1.3;
   color: var(--mist);
@@ -276,11 +289,9 @@ h1 .l, h2 .l { display: block; }
   gap: 1rem;
 }
 .foot-inner img { height: 52px; width: auto; }
-.foot-inner p { color: var(--mist); font-size: .85rem; margin: 0; }
+.foot-inner p { color: var(--mist); font-size: .875rem; margin: 0; }
 
 /* ---------- how it works ---------- */
-
-
 
 .steps {
   list-style: none;
@@ -288,7 +299,7 @@ h1 .l, h2 .l { display: block; }
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: var(--gap);
 }
 .step .track {
   display: flex;
@@ -311,7 +322,7 @@ h1 .l, h2 .l { display: block; }
 .step.drift .track::after { border-top-style: dashed; opacity: .6; }
 .step.fix .track::before { background: var(--starlight); border-color: var(--starlight); }
 .step.fix .track::after { border-top-color: var(--starlight); }
-.step .num { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: .6rem; }
+.step .num { font-size: .8125rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); margin-bottom: .6rem; }
 .step h3 { font-size: 1.15rem; margin-bottom: .6rem; }
 .step p:not(.num) { color: var(--mist); }
 
@@ -320,7 +331,7 @@ h1 .l, h2 .l { display: block; }
 .specs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: var(--gap);
   margin-top: clamp(2rem, 4vw, 2.6rem);
 }
 .spec { border-top: 1px solid var(--line); padding-top: 1.4rem; }
@@ -340,9 +351,10 @@ h1 .l, h2 .l { display: block; }
 
 /* ---------- footer links ---------- */
 
-.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+/* Padding makes each icon a 44px tap target; the negative margin keeps the icons on the page edge. */
+.foot-links { display: flex; align-items: center; margin-inline: -.7rem; }
 .foot-links svg { display: block; }
-.foot-links a { color: var(--mist); text-decoration: none; font-size: .9rem; display: inline-block; padding-block: .7rem; }
+.foot-links a { color: var(--mist); text-decoration: none; font-size: .9rem; display: inline-block; padding: .7rem; }
 .foot-links a:hover { color: var(--starlight); }
 
 @media (max-width: 960px) {
@@ -351,12 +363,18 @@ h1 .l, h2 .l { display: block; }
 
 /* ---------- motion and life ---------- */
 
-/* Terrain lines sway slowly; wider than the section so the edges never show. */
+/* The script swaps the static lines for a slow flyover (.live). */
+.terrain canvas { position: absolute; inset: auto 0 0 0; width: 100%; height: 46%; z-index: -2; pointer-events: none; }
+.terrain.live::after { content: none; }
+
+/* Without the script: terrain lines sway slowly; wider than the section so the edges never show. */
 .terrain::after { inset: auto -8% 0 -8%; animation: sway 28s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
 
-/* The star floats. */
-.hero-star img { animation: float 9s ease-in-out infinite; }
+/* The star hovers over the terrain. Only side by side: stacked, there is no terrain under it. */
+@media (min-width: 961px) {
+  .hero-star img { animation: float 9s ease-in-out infinite; }
+}
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* Sections rise in as they scroll into view (only when JS is running). */
@@ -371,23 +389,24 @@ h1 .l, h2 .l { display: block; }
 
 /* ---------- defense-grade details ---------- */
 
-/* Platforms. */
+/* Platforms: heading in column one, the two domains on columns two and three. */
+.split { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 .domains {
+  grid-column: 2 / -1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--gap);
-  margin-top: clamp(2rem, 4vw, 2.6rem);
 }
-.domain {
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(159,178,211,.05), transparent 60%);
-  padding: clamp(1.8rem, 4vw, 2.6rem);
-}
+.domain { border-top: 1px solid var(--line); padding-top: 1.4rem; }
 .domain svg { width: 48px; height: 48px; color: var(--mist); margin-bottom: 1.4rem; }
-.domain .num { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); margin-bottom: .5rem; }
+.domain .num { font-size: .8125rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); margin-bottom: .5rem; }
 .domain h3 { font-size: 1.3rem; margin-bottom: .7rem; }
 .domain p:not(.num) { color: var(--mist); max-width: 42ch; }
 
+@media (max-width: 960px) {
+  .split { grid-template-columns: 1fr; }
+  .domains { grid-column: auto; }
+}
 @media (max-width: 700px) {
   .domains { grid-template-columns: 1fr; }
 }
@@ -399,16 +418,34 @@ h1 .l, h2 .l { display: block; }
   .hero-star { order: -1; max-width: 150px; margin-inline: auto; }
   .specs { grid-template-columns: 1fr; }
   .hero.terrain::after { height: 22%; }
+  .hero.terrain canvas { height: 28%; }
+}
+
+/* Four across needs the full page width; below that the team is two by two. */
+@media (max-width: 1100px) {
+  .people { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 700px) {
-  .cards-3 { grid-template-columns: 1fr; }
-  .person { display: grid; grid-template-columns: 104px 1fr; gap: 0 1.1rem; align-items: start; }
+  .people { grid-template-columns: 1fr; }
+  .person { display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto 1fr; gap: 0 1.1rem; align-items: start; }
   .person-photo { grid-row: span 3; }
   .person h3 { margin-top: 0; }
-  .site-head nav a:not(.nav-contact) { display: none; }
+  .person .role { letter-spacing: .02em; }
+  /* No room for all three beside the logo; the hero button already links to How it works. */
+  .site-head .nav-how { display: none; }
   .brand img { height: 46px; }
-  .foot-inner { justify-content: center; text-align: center; }
+  .eyebrow { letter-spacing: .1em; }
+}
+
+@media (max-width: 350px) {
+  .site-head .nav-team { display: none; }
+}
+
+/* Both hero buttons stay on one line on small phones. */
+@media (max-width: 380px) {
+  .hero .actions { gap: .5rem; }
+  .hero .btn { padding-inline: .8rem; font-size: .875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

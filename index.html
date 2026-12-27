@@ -10,6 +10,10 @@
 <meta property="og:title" content="Evenstar Navigation">
 <meta property="og:description" content="When GNSS fails and the darkness troubles you, TPS will show you the way.">
 <meta property="og:image" content="https://www.evenstarnav.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Evenstar star and wordmark on a night background">
+<meta property="og:site_name" content="Evenstar Navigation">
 <meta property="og:url" content="https://www.evenstarnav.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,8 +33,8 @@
   <div class="wrap head-inner">
     <a class="brand" href="/"><img src="img/lockup.webp" alt="Evenstar" width="229" height="56"></a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#team">Team</a>
+      <a class="nav-how" href="#how">How it works</a>
+      <a class="nav-team" href="#team">Team</a>
       <a class="nav-contact" href="#contact">Contact</a>
     </nav>
   </div>
@@ -107,9 +111,11 @@
   </section>
 
   <section class="band deep" id="platforms">
-    <div class="wrap">
-      <p class="eyebrow">Platforms</p>
-      <h2>One navigation layer, air and land</h2>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Platforms</p>
+        <h2>One navigation layer, air and land</h2>
+      </div>
       <!-- Icons: Tabler Icons (tabler.io/icons), MIT licence. -->
       <div class="domains reveal">
         <article class="domain">
@@ -137,7 +143,7 @@
         </div>
         <p class="lead">We have worked together on complex defense and autonomous systems from concept to field deployment, with system&#8209;level vision and algorithmic depth across swarm operations, guidance-head design, target tracking, multi-payload fusion and mission planning.</p>
       </div>
-      <div class="cards-3 reveal">
+      <div class="people reveal">
         <article class="person">
           <div class="person-photo"><img src="img/oren-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
           <h3>Oren Harel</h3>
@@ -154,7 +160,13 @@
           <div class="person-photo"><img src="img/ofer-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
           <h3>Ofer Mizrachi</h3>
           <p class="role">Chief Architect</p>
-          <p>Aerospace and algorithms expert with more than 20 years in flight control, guidance and navigation. He led flight control development for large UAV platforms.</p>
+          <p>Over 20 years in flight control, guidance and navigation. Aerospace and algorithms expert who led flight control development for large UAV platforms.</p>
+        </article>
+        <article class="person">
+          <div class="person-photo"><img src="img/nadav-bw.jpg" alt="" width="480" height="600" loading="lazy"></div>
+          <h3>Nadav Levi</h3>
+          <p class="role">Head of Software Engineering</p>
+          <p>Over 8 years in software engineering, from real-time systems in the Israeli Air Force to leading software and firmware development for complex hardware products.</p>
         </article>
       </div>
     </div>
@@ -197,6 +209,61 @@
       });
     }, { threshold: 0.2 });
     els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Terrain flyover: contour rows roll toward the viewer. The static SVG stays as the
+  // fallback (no JS, or the visitor prefers reduced motion). Runs only while on screen.
+  (function () {
+    if (!("IntersectionObserver" in window) || !("ResizeObserver" in window) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ROWS = 24, SPEED = 1.1; // rows on screen; rows travelled per second
+
+    function height(x, z) {
+      return 0.5 * Math.sin(x * 1.1 + z * 0.36) + 0.32 * Math.sin(x * 2.3 - z * 0.29 + 1.7) + 0.18 * Math.sin(x * 4.7 + z * 0.55);
+    }
+
+    document.querySelectorAll(".terrain").forEach(function (section) {
+      var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d"), W = 0, H = 0, raf = 0;
+      if (!ctx) return;
+      canvas.setAttribute("aria-hidden", "true");
+      section.appendChild(canvas);
+      section.classList.add("live");
+
+      function draw(ms) {
+        var pos = ms / 1000 * SPEED, first = Math.floor(pos), part = pos - first;
+        var span = Math.max(2.4, W / 330);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#0b0c10"; // --night: each ridge hides the lines behind it
+        ctx.lineWidth = 1;
+        for (var i = 0; i < ROWS; i++) {
+          var d = (i + part) / ROWS, z = first - i;      // d: 0 far, 1 near; z stays with its row
+          var base = H * (0.12 + 1.05 * Math.pow(d, 1.35)), amp = H * (0.06 + 0.2 * d);
+          var fade = Math.min(1, d / 0.6);
+          ctx.beginPath();
+          for (var x = 0; x <= W + 12; x += 12) {
+            var y = base - amp * height((x / W - 0.5) * span * (1.5 - 0.6 * d), z);
+            if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          }
+          ctx.strokeStyle = "rgba(159,178,211," + (0.5 * fade * fade * (3 - 2 * fade)).toFixed(3) + ")";
+          ctx.stroke();
+          ctx.lineTo(W + 12, H + 2); ctx.lineTo(0, H + 2);
+          ctx.fill();
+        }
+      }
+      function frame(ms) { draw(ms); raf = requestAnimationFrame(frame); }
+
+      new ResizeObserver(function () {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (W && H) draw(performance.now());
+      }).observe(canvas);
+      new IntersectionObserver(function (e) {
+        cancelAnimationFrame(raf);
+        if (e[e.length - 1].isIntersecting) raf = requestAnimationFrame(frame);
+      }).observe(canvas);
+    });
   })();
 </script>
 
